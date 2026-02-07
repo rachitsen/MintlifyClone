@@ -1,0 +1,262 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#04040e; /* matches bottom of hero image */
+  color:white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:9999;
+  padding:18px 24px;
+  transition: all 0.35s ease;
+  border-bottom:1px solid rgba(255,255,255,0);
+}
+
+.nav-container{
+   width:78%;              /* main trick */
+  margin:auto;            /* center horizontally */
+  display:flex;
+  gap: 30px;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 0;
+  gap: 20px;
+  height: 24px;
+}
+
+/* logo */
+.nav-logo{
+  height:24px;
+}
+
+/* center menu */
+.nav-center{
+  display:flex;
+  gap:1px;
+  list-style:none;
+  font-size:14px;
+  opacity:0.9;
+}
+
+.nav-center li{
+  cursor:pointer;
+  font-weight: 700;
+  font-size:15px;
+  padding: 8px 12px;
+}
+
+/* right buttons */
+.nav-right{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.contact-btn{
+  padding:8px 18px;
+  border-radius:22px;
+  font-size:14px;
+  font-weight:500;
+  color:white;
+
+  background: transparent;   /* main change */
+  border:0.5px solid rgba(255,255,255,0.25);
+
+  /* backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.2);
+  transition: all .25s ease; */
+}
+
+/* .contact-btn:hover{
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.45);
+} */
+
+
+.navbar.scrolled{
+  background: linear-gradient(
+    to bottom,
+    rgba(10,15,25,0.75),
+    rgba(10,15,25,0.55)
+  );
+
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+.navbar.scrolled::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+  pointer-events:none;
+}
+.newTag{
+  padding:8px 16px 8px 5px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border:1px solid rgba(255,255,255,0.1);
+  font-size:18px;
+  position: relative;
+  top: 150px;
+}
+.newGreenTag{
+  background: #12a06c;
+  color: white;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+.nextFavicon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  background:white;
+  border-radius:50%;
+  margin-left:6px;
+}
+
+.start-btn{
+  background:white;
+  color:black;
+  padding:8px 16px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.hero{
+  height:120vh; /* little taller */
+  background-image:url("../public/bg1.png");
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  text-align:center;
+  box-shadow:0 220px 220px rgb(1, 9, 22);
+  
+}
+
+/* gradient overlay for smooth blend */
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:200px;
+  background:linear-gradient(to bottom, transparent, #020617);
+}
+
+.hero-content{
+  position:relative;
+  top: 210px;
+  z-index:2;
+  max-width:700px;
+}
+
+.hero h1{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:20px;
+  opacity:0.8;
+}
+.hero-image{
+  position:absolute;
+  bottom:-180px;   /* pushes image into next dark section */
+  width:900px;
+  max-width:90%;
+  z-index: 2;
+}
+.hero-image img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 40px 120px rgba(0,0,0,1);
+ 
+}
+/* ---------------- DARK CONTINUATION ---------------- */
+.dark-section{
+  background:#000000;
+  padding-top:260px; /* important */
+  min-height:100vh;
+}
+
+.email-box{
+  margin-top:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:520px;
+  max-width:90%;
+  top:200px;
+  padding:6px;
+  border-radius:40px;
+  position: relative;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border:1px solid rgba(255,255,255,0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* input */
+.email-box input{
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  padding:14px 18px;
+  color:white;
+  font-size:16px;
+}
+
+.email-box input::placeholder{
+  color:rgba(255,255,255,0.6);
+}
+
+/* button */
+.email-box button{
+  background:white;
+  color:black;
+  border:none;
+  padding:12px 20px;
+  border-radius:28px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.email-box button:hover{
+  transform:scale(1.05);
+}
